@@ -177,7 +177,7 @@
         </div>
                 <div class="product-foot">
           <span class="from">From <b>KSh ${p.min || MIN_INVEST}</b></span>
-          <button class="btn btn-primary btn-sm" type="button" data-invest="${p.id}">Invest</button>
+          <button class="btn btn-primary btn-sm" type="button" data-invest="${p.id}">+ Invest</button>
         </div>
       </div>
     </article>`;
@@ -359,6 +359,7 @@
             <p>Invested ${kes(h.principal)} · started ${started}</p>
           </div>
           <span class="pct-badge">+${accumulatedPct.toFixed(2)}%<small>accumulated</small></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-invest="${p.id}" title="Invest more in this machine">+ Add</button>
         </div>
         <div>
           <div class="bar"><i style="width:${progress.toFixed(1)}%"></i></div>
