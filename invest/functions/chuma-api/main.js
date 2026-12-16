@@ -17,12 +17,12 @@ const WELCOME_BONUS = 50;
 const SESSION_DAYS = 30;
 
 const PRODUCTS = {
-  "excavator": { name: "Mini Excavator", rate: 1.8, days: 21 },
-  "roller": { name: "Road Roller", rate: 1.6, days: 30 },
-  "dump-truck": { name: "Mining Dump Truck", rate: 2.0, days: 45 },
-  "backhoe": { name: "Backhoe Loader", rate: 1.5, days: 30 },
-  "wheel-loader": { name: "Wheel Loader", rate: 1.9, days: 35 },
-  "motor-grader": { name: "Motor Grader", rate: 2.1, days: 40 },
+  "excavator": { name: "Mini Excavator", rate: 1.8, days: 21, min: 150 },
+  "roller": { name: "Road Roller", rate: 1.6, days: 30, min: 500 },
+  "dump-truck": { name: "Mining Dump Truck", rate: 2.0, days: 45, min: 1500 },
+  "backhoe": { name: "Backhoe Loader", rate: 1.5, days: 30, min: 300 },
+  "wheel-loader": { name: "Wheel Loader", rate: 1.9, days: 35, min: 2000 },
+  "motor-grader": { name: "Motor Grader", rate: 2.1, days: 40, min: 800 },
 };
 
 class HttpError extends Error {
@@ -355,7 +355,8 @@ async function route(req) {
     if (!product) throw new HttpError(404, "NO_PRODUCT", "This machine was not found.");
     const amount = r2(Number(b.amount));
     if (!isFinite(amount) || amount <= 0) throw new HttpError(400, "BAD_AMOUNT", "Enter an amount to invest.");
-    if (amount < MIN_INVEST) throw new HttpError(400, "MIN_INVEST", "The smallest investment is KSh " + MIN_INVEST + ".");
+    const minInvest = product.min || MIN_INVEST;
+    if (amount < minInvest) throw new HttpError(400, "MIN_INVEST", "The smallest investment for " + product.name + " is KSh " + minInvest + ".");
     settleAccount(a, Date.now());
     if (a.wallet + 1e-9 < amount) throw new HttpError(400, "INSUFFICIENT", "You do not have enough money in your wallet.");
     const now = Date.now();

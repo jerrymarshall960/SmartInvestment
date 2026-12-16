@@ -18,12 +18,12 @@
   };
 
   const PRODUCTS = [
-    { id: "excavator", name: "Mini Excavator", tag: "Earthworks", img: "img/excavator.jpg", rate: 1.8, days: 21, unit: 850000, raised: 612000, blurb: "Digs foundations, trenches and pools for contractors." },
-    { id: "roller", name: "Road Roller", tag: "Roads", img: "img/road-roller.jpg", rate: 1.6, days: 30, unit: 4200000, raised: 3150000, blurb: "Compacts roads and building sites. Hired by counties." },
-    { id: "dump-truck", name: "Mining Dump Truck", tag: "Mining", img: "img/dump-truck.jpg", rate: 2.0, days: 45, unit: 18500000, raised: 12950000, blurb: "Hauls ore and gravel for mining and quarry firms." },
-    { id: "backhoe", name: "Backhoe Loader", tag: "Earthworks", img: "img/backhoe.jpg", rate: 1.5, days: 30, unit: 7800000, raised: 5460000, blurb: "One machine for digging, loading and trenching." },
-    { id: "wheel-loader", name: "Wheel Loader", tag: "Quarry", img: "img/wheel-loader.jpg", rate: 1.9, days: 35, unit: 11200000, raised: 8400000, blurb: "Loads sand, ballast and gravel all day." },
-    { id: "motor-grader", name: "Motor Grader", tag: "Roads", img: "img/motor-grader.jpg", rate: 2.1, days: 40, unit: 14600000, raised: 9490000, blurb: "Shapes and levels roads for big contractors." },
+    { id: "excavator", name: "Mini Excavator", tag: "Earthworks", img: "img/excavator.jpg", rate: 1.8, days: 21, unit: 850000, raised: 612000, min: 150, blurb: "Digs foundations, trenches and pools for contractors." },
+    { id: "roller", name: "Road Roller", tag: "Roads", img: "img/road-roller.jpg", rate: 1.6, days: 30, unit: 4200000, raised: 3150000, min: 500, blurb: "Compacts roads and building sites. Hired by counties." },
+    { id: "dump-truck", name: "Mining Dump Truck", tag: "Mining", img: "img/dump-truck.jpg", rate: 2.0, days: 45, unit: 18500000, raised: 12950000, min: 1500, blurb: "Hauls ore and gravel for mining and quarry firms." },
+    { id: "backhoe", name: "Backhoe Loader", tag: "Earthworks", img: "img/backhoe.jpg", rate: 1.5, days: 30, unit: 7800000, raised: 5460000, min: 300, blurb: "One machine for digging, loading and trenching." },
+    { id: "wheel-loader", name: "Wheel Loader", tag: "Quarry", img: "img/wheel-loader.jpg", rate: 1.9, days: 35, unit: 11200000, raised: 8400000, min: 2000, blurb: "Loads sand, ballast and gravel all day." },
+    { id: "motor-grader", name: "Motor Grader", tag: "Roads", img: "img/motor-grader.jpg", rate: 2.1, days: 40, unit: 14600000, raised: 9490000, min: 800, blurb: "Shapes and levels roads for big contractors." },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -175,8 +175,8 @@
           <span><b>${p.days} days</b> cycle</span>
           <span><b>+${totalPct(p).toFixed(1)}%</b> total</span>
         </div>
-        <div class="product-foot">
-          <span class="from">From <b>KSh ${MIN_INVEST}</b></span>
+                <div class="product-foot">
+          <span class="from">From <b>KSh ${p.min || MIN_INVEST}</b></span>
           <button class="btn btn-primary btn-sm" type="button" data-invest="${p.id}">Invest</button>
         </div>
       </div>
@@ -421,8 +421,9 @@
     $("sheetProductTag").textContent = p.tag;
     $("sheetProductName").textContent = p.name;
     $("sheetProductMeta").innerHTML = `<b>+${p.rate}% per day</b> · ${p.days} day cycle · <b>+${totalPct(p).toFixed(1)}%</b> total profit`;
-    $("investAmount").value = MIN_INVEST;
-    $("investAmount").min = String(MIN_INVEST);
+    const pMin = p.min || MIN_INVEST;
+    $("investAmount").value = pMin;
+    $("investAmount").min = String(pMin);
     $("investError").textContent = "";
     $("investAddMoney").hidden = true;
     $("sheetWallet").textContent = kes(me.wallet);
@@ -458,7 +459,8 @@
     const err = $("investError");
     err.textContent = "";
     const amt = r2(investValue());
-    if (!isFinite(amt) || amt < MIN_INVEST) { err.textContent = `The smallest investment is KSh ${MIN_INVEST}.`; return; }
+    const pMin = (product(sheetPid) && product(sheetPid).min) || MIN_INVEST;
+    if (!isFinite(amt) || amt < pMin) { err.textContent = `The smallest investment for this machine is KSh ${pMin}.`; return; }
     if (amt > me.wallet + 1e-9) {
       err.textContent = `You have ${kes(me.wallet)} in your wallet. Add ${kes(Math.ceil(amt - me.wallet))} more to invest ${kes(amt)}.`;
       $("investAddMoney").hidden = false;
