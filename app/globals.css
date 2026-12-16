@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply antialiased;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* stops iPhone zoom on focus */
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200;
+  }
+  .btn-primary {
+    @apply flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-base font-semibold text-white active:bg-emerald-700 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-slate-800 active:bg-slate-100;
+  }
+  .btn-danger {
+    @apply flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-4 text-base font-semibold text-red-600 active:bg-red-50;
+  }
+}

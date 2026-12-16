@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chuma Invest — Own the machines that earn</title>
+  <meta name="description" content="Invest in real machinery from KSh 150. Buy a share of excavators, rollers and loaders, watch your money grow daily, and withdraw from KSh 500." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ LANDING ============ -->
+  <div id="view-landing" class="view">
+    <header class="nav">
+      <a class="brand" href="#/" aria-label="Chuma Invest home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 2 28 9v14l-12 7L4 23V9l12-7Z" fill="url(#g1)"/><circle cx="16" cy="16" r="5.2" fill="#0b0f1a"/><defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand-word">CHUMA<em>.</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#machines">Machines</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="#/signin">Sign in</a>
+        <a class="btn btn-primary" href="#/signup">Get started</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <span class="pill"><span class="dot"></span> Built for Kenya · Start from KSh 150</span>
+        <h1>Own the machines<br /><span class="grad">that earn for you.</span></h1>
+        <p class="lead">
+          Buy a share of real excavators, rollers and loaders. Your money grows every day,
+          and your wallet shows every shilling.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#/signup">Start investing — KSh 150</a>
+          <a class="btn btn-ghost btn-lg" href="#machines">See the machines</a>
+        </div>
+        <ul class="hero-points">
+          <li>✓ M-Pesa deposits</li>
+          <li>✓ Daily returns</li>
+          <li>✓ Withdraw from KSh 500</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <figure class="hero-card">
+          <img src="img/excavator.jpg" alt="Orange tracked excavator" />
+          <figcaption>
+            <span class="tag">Earthworks</span>
+            <strong>Mini Excavator</strong>
+            <span class="rate">+1.8% / day</span>
+          </figcaption>
+        </figure>
+        <div class="float-card fc-1">
+          <span class="fc-label">Wallet balance</span>
+          <strong>KSh 3,480</strong>
+          <span class="fc-up">Ready to withdraw</span>
+        </div>
+        <div class="float-card fc-2">
+          <span class="fc-label">Growing now</span>
+          <strong>+12.6%</strong>
+          <div class="mini-bar"><i style="width:63%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="Chuma highlights">
+      <div><strong>KSh 150</strong><span>Minimum to start</span></div>
+      <div><strong>Daily</strong><span>Earnings growth</span></div>
+      <div><strong>KSh 500</strong><span>Minimum withdrawal</span></div>
+      <div><strong>M-Pesa</strong><span>Easy deposits</span></div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps to your first machine.</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h3>Create your account</h3>
+          <p>Sign up with your name, phone number and a PIN. It takes one minute.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <h3>Pick a machine</h3>
+          <p>Choose an excavator, roller, loader and more. Invest any amount from KSh 150.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <h3>Earn and withdraw</h3>
+          <p>Watch your percentage grow every day. Move money to your wallet and withdraw from KSh 500.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="machines">
+      <div class="section-head light">
+        <span class="eyebrow">The machines</span>
+        <h2>These machines work for you.</h2>
+        <p>Every shilling you put in buys a share of a machine that is hired out on real sites.</p>
+      </div>
+      <div class="product-grid" id="landingProducts"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow">Why Chuma</span>
+        <h2>Built to help your money grow.</h2>
+      </div>
+      <div class="features">
+        <article class="feature"><span class="feature-ico">🏗️</span><h3>Real assets</h3><p>Your money is tied to real machines that earn from hiring, not empty promises.</p></article>
+        <article class="feature"><span class="feature-ico">📈</span><h3>Grow every day</h3><p>See your percentage grow in real time on your dashboard.</p></article>
+        <article class="feature"><span class="feature-ico">📱</span><h3>M-Pesa wallet</h3><p>Add money fast, keep it in your wallet, and withdraw from KSh 500.</p></article>
+        <article class="feature"><span class="feature-ico">🪙</span><h3>Start small</h3><p>KSh 150 is enough to start. Add more when you are ready.</p></article>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="section-head">
+        <span class="eyebrow">People like you</span>
+        <h2>They started small too.</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>“I started with KSh 150. My wallet now pays my daughter's bus fare every week.”</p>
+          <footer><span class="avatar">WM</span><div><strong>Wanjiku M.</strong><span>Shop owner · Nakuru</span></div></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“I can see exactly how much I put in and how fast it is growing. That is what I like.”</p>
+          <footer><span class="avatar">BO</span><div><strong>Brian O.</strong><span>Boda rider · Kisumu</span></div></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“The excavator paid for itself. I withdrew to my M-Pesa on a Friday.”</p>
+          <footer><span class="avatar">JK</span><div><strong>Joseph K.</strong><span>Farmer · Machakos</span></div></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Good to know.</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>How much do I need to start?</summary><p>You can start with as little as KSh 150. Invest in any machine and add more at any time.</p></details>
+        <details><summary>How do I earn?</summary><p>Each machine shows a daily rate. Your investment grows by that percentage every day until the cycle ends. At the end, your money and profit move to your wallet.</p></details>
+        <details><summary>When can I withdraw?</summary><p>You can withdraw from your wallet once you have KSh 500 or more. You can withdraw any amount from KSh 500 up to your full wallet balance, to M-Pesa.</p></details>
+        <details><summary>Is my money safe?</summary><p>Every machine shows its daily rate and cycle before you invest, so you know what to expect. Your wallet and activity are recorded on your account. Only invest what you can afford to set aside.</p></details>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div>
+        <h2>Your first machine is KSh 150 away.</h2>
+        <p>Create your free account and start building today.</p>
+      </div>
+      <a class="btn btn-dark btn-lg" href="#/signup">Create free account</a>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <a class="brand" href="#/" aria-label="Chuma Invest home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16 2 28 9v14l-12 7L4 23V9l12-7Z" fill="url(#g2)"/><circle cx="16" cy="16" r="5.2" fill="#0b0f1a"/><defs><linearGradient id="g2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs></svg>
+          </span>
+          <span class="brand-word">CHUMA<em>.</em></span>
+        </a>
+        <p>Own the machines that earn.</p>
+      </div>
+      <p class="disclaimer">
+        Chuma Invest connects you to machine investment opportunities. Rates and cycles are shown before you invest. Please invest responsibly.
+        Investing carries risk and returns are never guaranteed.
+      </p>
+      <p class="copy">© 2026 Chuma Invest · Nairobi, Kenya</p>
+    </footer>
+  </div>
+
+  <!-- ============ AUTH ============ -->
+  <div id="view-auth" class="view" hidden>
+    <div class="auth-wrap">
+      <a class="brand auth-brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 2 28 9v14l-12 7L4 23V9l12-7Z" fill="url(#g3)"/><circle cx="16" cy="16" r="5.2" fill="#0b0f1a"/><defs><linearGradient id="g3" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand-word">CHUMA<em>.</em></span>
+      </a>
+      <div class="auth-card">
+        <h1 id="authTitle">Create your account</h1>
+        <p class="auth-sub" id="authSub">Start with KSh 150 and own a share of real machines.</p>
+        <form id="authForm" novalidate>
+          <div class="field" id="nameField">
+            <label for="authName">Your name</label>
+            <input id="authName" name="name" type="text" autocomplete="name" placeholder="e.g. Wanjiku Mwangi" />
+          </div>
+          <div class="field">
+            <label for="authPhone">Phone number (M-Pesa)</label>
+            <input id="authPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" />
+          </div>
+          <div class="field">
+            <label for="authPin">PIN</label>
+            <input id="authPin" name="pin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="4 digits or more" />
+          </div>
+          <div class="field" id="referralField">
+            <label for="authReferral">Referral code (optional)</label>
+            <input id="authReferral" name="referral" type="text" placeholder="Enter referral code" />
+          </div>
+          <p class="form-error" id="authError" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Create account</button>
+        </form>
+        <p class="auth-switch" id="authSwitch"></p>
+      </div>
+      <p class="auth-note">Your wallet and investments are saved securely to your account.</p>
+    </div>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="view-app" class="view" hidden>
+    <header class="app-bar">
+      <a class="brand brand-sm" href="#/dashboard" aria-label="Chuma dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 2 28 9v14l-12 7L4 23V9l12-7Z" fill="url(#g4)"/><circle cx="16" cy="16" r="5.2" fill="#0b0f1a"/><defs><linearGradient id="g4" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a00"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand-word">CHUMA<em>.</em></span>
+      </a>
+      <div class="app-bar-right">
+        <a class="wallet-chip" href="#/wallet" aria-label="Open wallet">
+          <span class="wallet-chip-label">Wallet</span>
+          <strong id="walletChip">KSh 0</strong>
+        </a>
+        <span class="avatar" id="userAvatar">W</span>
+        <button class="icon-btn" id="signOutBtn" type="button" title="Sign out" aria-label="Sign out">⎋</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Dashboard -->
+      <section class="panel" id="panel-dashboard">
+        <div class="hello">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h1>Hi, <span id="greetingName">friend</span> 👋</h1>
+          </div>
+          <a class="btn btn-primary btn-sm" href="#/invest">+ Invest</a>
+        </div>
+
+        <div class="hero-balance">
+          <div class="hb-top">
+            <span>Total portfolio value</span>
+            <span class="live-badge"><i class="pulse"></i> Growing live</span>
+          </div>
+          <strong class="hb-value" id="portfolioValue">KSh 0</strong>
+          <div class="hb-row">
+            <div><span>Invested</span><b id="statInvested">KSh 0</b></div>
+            <div><span>Profit accumulated</span><b class="gain" id="statProfit">KSh 0</b></div>
+            <div><span>Accumulated</span><b class="gain" id="portfolioPercent">0%</b></div>
+          </div>
+        </div>
+
+        <div class="mini-stats">
+          <article class="mini-stat">
+            <span class="ms-label">Wallet</span>
+            <strong id="statWallet">KSh 0</strong>
+            <a href="#/wallet">Withdraw / Add money →</a>
+          </article>
+          <article class="mini-stat">
+            <span class="ms-label">Active machines</span>
+            <strong id="statMachines">0</strong>
+            <a href="#/invest">Buy a machine →</a>
+          </article>
+        </div>
+
+        <div class="panel-head">
+          <h2>Your investments</h2>
+          <a href="#/invest">See machines →</a>
+        </div>
+        <p class="demo-note">Your earnings update every day based on each machine rate.</p>
+        <div id="holdingList" class="holding-list"></div>
+      </section>
+
+      <!-- Invest -->
+      <section class="panel" id="panel-invest" hidden>
+        <div class="panel-head top">
+          <div>
+            <p class="eyebrow">Invest</p>
+            <h1>Buy a share of a machine</h1>
+          </div>
+        </div>
+        <p class="panel-lead">Invest any amount from <strong>KSh 150</strong>. Your money starts growing today.</p>
+        <div class="filter-row" id="tagFilter" aria-label="Filter machines"></div>
+        <div class="product-grid app-grid" id="productGrid"></div>
+      </section>
+
+      <!-- Wallet -->
+      <section class="panel" id="panel-wallet" hidden>
+        <div class="panel-head top">
+          <div>
+            <p class="eyebrow">Wallet</p>
+            <h1>Your money</h1>
+          </div>
+        </div>
+
+        <div class="wallet-card">
+          <span class="wc-label">Available to withdraw</span>
+          <strong id="walletBalance">KSh 0</strong>
+          <div class="wc-lock" id="withdrawLock">
+            <div class="wc-lock-top">
+              <span id="withdrawHint">Add KSh 500 more to unlock withdrawal</span>
+              <b id="withdrawPct">0%</b>
+              <p id="modeNote" class="mode-note sandbox-note" hidden>Deposits are not available right now. Please try again later.</p>
+            </div>
+            <div class="bar"><i id="withdrawBar" style="width:0%"></i></div>
+          </div>
+          <div class="wc-actions">
+            <a class="btn btn-primary" href="#depositBox">Add money</a>
+            <a class="btn btn-ghost-light" href="#withdrawBox">Withdraw</a>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <form class="card" id="depositForm" novalidate>
+            <h2>Add money</h2>
+            <p class="card-sub">Top up your wallet with M-Pesa.</p>
+            <div class="chips" id="depositChips">
+              <button type="button" class="chip" data-amt="150">150</button>
+              <button type="button" class="chip" data-amt="500">500</button>
+              <button type="button" class="chip" data-amt="1000">1,000</button>
+              <button type="button" class="chip" data-amt="2500">2,500</button>
+              <button type="button" class="chip" data-amt="5000">5,000</button>
+            </div>
+            <div class="field">
+              <label for="depositEmail">Email</label>
+              <input id="depositEmail" type="email" placeholder="user@example.com" />
+            </div>
+            <div class="field">
+              <label for="depositAmount">Amount (KSh)</label>
+              <input id="depositAmount" type="number" min="10" step="1" placeholder="e.g. 500" />
+            </div>
+            <p class="form-error" id="depositError"></p>
+            <button class="btn btn-primary btn-block" type="submit">Add money</button>
+          </form>
+
+          <form class="card" id="withdrawForm" novalidate>
+            <h2>Withdraw to M-Pesa</h2>
+            <p class="card-sub">Withdrawals open when your wallet has <strong>KSh 500 or more</strong>. You can take out from KSh 500 up to your full balance.</p>
+            <div class="field">
+              <label for="withdrawAmount">Amount (KSh)</label>
+              <input id="withdrawAmount" type="number" min="500" step="1" placeholder="Minimum 500" />
+            </div>
+            <p class="form-error" id="withdrawError"></p>
+            <button class="btn btn-primary btn-block" type="submit" id="withdrawBtn">Withdraw</button>
+          </form>
+        </div>
+
+        <div class="panel-head">
+          <h2>Invite friends</h2>
+        </div>
+        <div class="card" id="referralCard">
+          <p class="card-sub">Share your code and earn when your friends invest. Level 1: 3%, Level 2: 2%, Level 3: 1%.</p>
+          <div class="field">
+            <label>Your referral code</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input id="referralCode" type="text" readonly style="flex:1;" />
+              <button class="btn btn-ghost-light" type="button" id="copyReferralBtn">Copy</button>
+            </div>
+          </div>
+          <p>Referral earnings: <strong id="referralEarnings">KSh 0</strong></p>
+        </div>
+
+        <div class="panel-head">
+          <h2>Activity</h2>
+        </div>
+        <ul class="tx-list" id="txList"></ul>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="App">
+      <a href="#/dashboard" data-nav="dashboard"><span>📊</span>Dashboard</a>
+      <a href="#/invest" data-nav="invest"><span>🏗️</span>Invest</a>
+      <a href="#/wallet" data-nav="wallet"><span>👛</span>Wallet</a>
+    </nav>
+  </div>
+
+  <!-- ============ INVEST SHEET ============ -->
+  <div class="sheet-backdrop" id="investSheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetProductName">
+      <button class="sheet-close" id="investClose" type="button" aria-label="Close">✕</button>
+      <div class="sheet-img"><img id="sheetProductImg" src="" alt="" /></div>
+      <div class="sheet-body">
+        <span class="tag" id="sheetProductTag">Earthworks</span>
+        <h2 id="sheetProductName">Mini Excavator</h2>
+        <p class="sheet-meta" id="sheetProductMeta"></p>
+        <div class="field">
+          <label for="investAmount">Amount to invest (KSh)</label>
+          <input id="investAmount" type="number" min="150" step="1" placeholder="Minimum 150" />
+        </div>
+        <div class="chips" id="investChips">
+          <button type="button" class="chip" data-amt="150">150</button>
+          <button type="button" class="chip" data-amt="500">500</button>
+          <button type="button" class="chip" data-amt="1000">1,000</button>
+          <button type="button" class="chip" data-amt="5000">5,000</button>
+        </div>
+        <div class="preview" id="investPreview">
+          <div><span>You invest</span><b id="pvInvest">KSh 0</b></div>
+          <div><span>Profit at the end</span><b class="gain" id="pvProfit">KSh 0</b></div>
+          <div><span>You receive</span><b id="pvTotal">KSh 0</b></div>
+        </div>
+        <p class="form-error" id="investError"></p>
+        <p class="sheet-wallet">Wallet balance: <strong id="sheetWallet">KSh 0</strong></p>
+        <button class="btn btn-primary btn-block" id="investSubmit" type="button">Invest now</button>
+        <button class="btn btn-ghost-dark btn-block" id="investAddMoney" type="button" hidden>Add money to wallet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
