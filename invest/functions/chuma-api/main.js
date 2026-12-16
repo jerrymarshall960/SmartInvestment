@@ -438,6 +438,9 @@ async function route(req) {
     const b = parseBody(req);
     if (!b) throw new HttpError(400, "BAD_REQUEST", "Send a valid request.");
     settleAccount(a, Date.now());
+    if (!a.transactions.some((t) => t.type === "invest")) {
+      throw new HttpError(400, "NO_INVESTMENT", "You must invest in a machine before you can withdraw.");
+    }
     if (a.wallet < MIN_WITHDRAW) {
       throw new HttpError(400, "LOCKED", "You can withdraw once your wallet has KSh " + MIN_WITHDRAW + ".");
     }
