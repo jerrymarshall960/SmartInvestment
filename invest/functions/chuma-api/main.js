@@ -322,6 +322,34 @@ async function route(req) {
     return [200, { ok: true }];
   }
 
+  // Paystack webhook: credits the wallet when a deposit payment succeeds.
+  // No user session is sent; Paystack signs the request with the secret key.
+  if (path === "/wallet/deposit/webhook" && method === "POST") {
+    const raw = typeof req.bodyText === "string" ? req.bodyText : (typeof req.body === "string" ? req.body : JSON.stringify(req.body || {}));
+    const sig = String((req.headers && (req.headers["x-paystack-signature"] || req.headers["X-Paystack-Signature"])) || "");
+    const secret = paystackSecret();
+    if (!secret) throw new HttpError(503, "PAYSTACK_OFF", "Paystack is not configured yet.");
+    const hmac = crypto.createHmac("sha512", secret).update(raw).digest("hex");
+    if (!sig || hmac !== sig) throw new HttpError(401, "BAD_SIGNATURE", "Webhook signature did not match.");
+    let event;
+    try { event = JSON.parse(raw || "{}"); } catch (e) { throw new HttpError(400, "BAD_BODY", "Invalid webhook body."); }
+    if (event && event.event === "charge.success" && event.data && event.data.reference) {
+      const reference = String(event.data.reference).trim();
+      const r = await databases().listDocuments(DB, COL_MPESA, [Query.equal("mpesaReceipt", reference), Query.limit(1)]);
+      const txDoc = r.documents[0];
+      if (txDoc && txDoc.status !== "success") {
+        const accountDoc = await databases().getDocument(DB, COL_ACCOUNTS, txDoc.accountId);
+        const a = toAccount(accountDoc);
+        settleAccount(a, Date.now());
+        a.wallet = r2(a.wallet + Number(txDoc.amount));
+        addTx(a, { type: "deposit", amount: Number(txDoc.amount), label: "Paystack deposit" });
+        await databases().updateDocument(DB, COL_MPESA, txDoc.$id, { status: "success", resultDesc: "Paid (webhook)" });
+        await saveAccount(a);
+      }
+    }
+    return [200, { ok: true }];
+  }
+
   // Everything below needs a signed-in account.
   const a = await authAccount(req.headers);
   if (!a) throw new HttpError(401, "UNAUTHENTICATED", "Please sign in again.");
