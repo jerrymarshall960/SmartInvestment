@@ -11,7 +11,7 @@ const COL_MPESA = "mpesa_transactions";
 
 const MIN_INVEST = 150;
 const MIN_WITHDRAW = 500;
-const MIN_DEPOSIT = 1; // temporarily lowered for webhook test
+const MIN_DEPOSIT = 150;
 const MAX_DEPOSIT = 500000;
 const WELCOME_BONUS = 50;
 const SESSION_DAYS = 30;
