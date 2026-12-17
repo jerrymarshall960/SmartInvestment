@@ -35,12 +35,14 @@ export default async function handler(req, res) {
         headers: { "x-paystack-signature": sig },
       }),
     });
-    const json = await r.json().catch(() => ({}));
+    const text = await r.text();
+    let json = {};
+    try { json = JSON.parse(text); } catch (e) {}
     if (!r.ok) {
-      res.status(502).json({ error: "Backend error", detail: json });
+      res.status(502).json({ error: "Backend error", status: r.status, detail: json, raw: text });
       return;
     }
-    res.status(200).json({ ok: true });
+    res.status(200).json({ ok: true, backend: json, raw: text });
   } catch (e) {
     res.status(500).json({ error: "Proxy error", message: String(e && e.message) });
   }
