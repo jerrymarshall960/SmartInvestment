@@ -5,7 +5,7 @@
   const DAY = 86400000;
   const MIN_INVEST = 150;
   const MIN_WITHDRAW = 500;
-  const MIN_DEPOSIT = 10;
+  const MIN_DEPOSIT = 1; // temporarily lowered for webhook test
   const MAX_DEPOSIT = 500000;
   const WELCOME_BONUS = 50;
   const TOKEN_KEY = "chuma_token";
